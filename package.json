@@ -1,0 +1,64 @@
+{
+  "name": "@raaqimorg/dft",
+  "version": "3.0.0",
+  "description": "A terminal task manager with depth-first navigation: break a task into subtasks and work through them one level at a time.",
+  "keywords": [
+    "cli",
+    "tui",
+    "terminal",
+    "todo",
+    "tree",
+    "depth-first",
+    "task-management",
+    "productivity"
+  ],
+  "license": "MIT",
+  "author": "Raaqim (https://raaqim.org)",
+  "homepage": "https://github.com/raaqimorg/dft#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raaqimorg/dft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raaqimorg/dft/issues"
+  },
+  "funding": "https://github.com/sponsors/raaqimorg",
+  "type": "module",
+  "bin": {
+    "dft": "src/cli.ts"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "!src/test-setup.ts",
+    "!src/test-layers.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "dev": "bun run src/cli.ts",
+    "types": "tsc --noEmit",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test",
+    "ci": "bun run format:check && bun run lint && bun run types && bun run test"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@opentui/core": "0.9.13",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "bun": ">=1.4"
+  }
+}

@@ -1,0 +1,32 @@
+name: Bug report
+description: dft shows or does something wrong
+labels: ["🐛 bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security vulnerability, see [SECURITY.md](https://github.com/raaqimorg/dft/blob/main/.github/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead. Paste the output or a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `dft new demo`
+        2. Press ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: dft version, Bun version, system, and terminal
+      placeholder: "dft 3.0.0, Bun 1.4.4, macOS 26, Ghostty"
+    validations:
+      required: true

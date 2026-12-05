@@ -1,0 +1,3 @@
+[test]
+# Points every test at a throwaway data folder, so no test can reach real projects.
+preload = ["./src/test-setup.ts"]
