@@ -1,22 +1,31 @@
-# dft
+<h1 align="center">dft <sub dir="rtl">عُمق</sub></h1>
 
-<p>
-  <a href="https://www.npmjs.com/package/@raaqimorg/dft"><img alt="npm" src="https://img.shields.io/npm/v/@raaqimorg/dft"></a>
+<p align="center" dir="rtl"><b>قسّم المهمة وأنجزها مستوى بعد مستوى</b></p>
+<p align="center">A terminal task manager: break a task into subtasks, and finish them one level at a time</p>
+
+<p align="center">
   <a href="https://github.com/raaqimorg/dft/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/dft/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
 </p>
 
-A terminal task manager for breaking work down. Each project is a tree of tasks: open a task, split it into subtasks, and finish them one level at a time.
+dft is a terminal task manager for breaking work down. Each project is a tree of tasks: open a task, split it into subtasks, and finish them one level at a time.
+
+## What it does
+
+- **A tree of tasks.** Each project is a tree, and a task holds subtasks as deep as you need.
+- **One level at a time.** The screen shows the tasks at one level. Zen view shows only the task you are on.
+- **Search and move.** Find any task in a project, and move it under another.
+- **Plain files.** Each project is one JSON file, in a folder you can sync.
 
 ## Install
 
-dft runs on [Bun](https://bun.sh) 1.4 or later.
+You need [Bun](https://bun.sh) 1.4 or later.
 
 ```bash
 bun add -g @raaqimorg/dft
 ```
 
-## Commands
+## Use it
 
 | Command             | Aliases                   | What it does                                                           |
 | ------------------- | ------------------------- | ---------------------------------------------------------------------- |
@@ -72,19 +81,33 @@ Set `DFT_DATA_DIR` to use another folder, for example one you sync. dft 3 reads 
 
 Exit codes: `0` success, `1` unexpected error or a command-line mistake, `2` invalid name, `3` not found, `4` already exists, `5` corrupted file, `6` cancelled, `7` file system error, `8` network error, `9` screen error, such as opening the screen without a terminal, and `130` or `143` when SIGINT (Ctrl+C) or SIGTERM stops dft.
 
-## Development
+## How it works
+
+dft is a Bun program written with [Effect](https://effect.website). Each command is one Effect. The interactive screen is a reducer: each key becomes the next state and the actions to run.
+
+| Part                             | Role                                                                                   |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| [`src/cli.ts`](src/cli.ts)       | The entry: builds the commands, and turns each failure into a message and an exit code |
+| [`src/commands/`](src/commands)  | One file for each command                                                              |
+| [`src/data/`](src/data)          | The project file schema, the task tree, and the stores for projects and settings       |
+| [`src/tui/`](src/tui)            | The interactive screen                                                                 |
+| [`src/errors.ts`](src/errors.ts) | Every failure, as a tagged error                                                       |
+
+## Develop
+
+You need [Bun](https://bun.sh) 1.4 or later.
 
 ```bash
 git clone https://github.com/raaqimorg/dft.git
 cd dft
-bun install
-bun run dev -- list
-bun run ci
+bun install           # also turns on the git hooks
+bun run dev -- list   # runs dft from the source, here `dft list`
+bun run ci            # format, lint, types, and tests
 ```
 
 ## Contributing
 
-Report a problem with the [Bug report](https://github.com/raaqimorg/dft/issues/new?template=bug-report.yml) form, and suggest a change with the [Feature request](https://github.com/raaqimorg/dft/issues/new?template=feature-request.yml) form. To change code:
+Report a problem or suggest a change with the [issue forms](https://github.com/raaqimorg/dft/issues/new/choose). To change code:
 
 1. Open an issue.
 2. Fork the repo, and branch off `main`.
@@ -93,27 +116,20 @@ Report a problem with the [Bug report](https://github.com/raaqimorg/dft/issues/n
 
 [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) gives the full steps. [`AGENTS.md`](AGENTS.md) gives the layout and the rules, written for AI agents and useful to anyone.
 
-<details>
-<summary><b>What <code>bun run ci</code> checks</b></summary>
-<br>
-
-It runs the format check (oxfmt), the lint (oxlint with type information), the type check (`tsc`), and the tests (`bun test`).
-
-The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
-
-</details>
-
 ## Contact
 
-[Raaqim](https://raaqim.org) maintains dft. Raaqim builds Arabic and Islamic digital projects.
+[Raaqim](https://raaqim.org) maintains dft.
 
-| For                                                             | Use                                                                                                  |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| A problem with dft                                              | The [Bug report](https://github.com/raaqimorg/dft/issues/new?template=bug-report.yml) form           |
-| A new capability                                                | The [Feature request](https://github.com/raaqimorg/dft/issues/new?template=feature-request.yml) form |
-| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                          |
-| Anything else                                                   | contact@raaqim.org                                                                                   |
+| For                                                             | Use                                                                   |
+| --------------------------------------------------------------- | --------------------------------------------------------------------- |
+| A problem or an idea                                            | The [issue forms](https://github.com/raaqimorg/dft/issues/new/choose) |
+| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab           |
+| Anything else                                                   | contact@raaqim.org                                                    |
 
 ## License
 
-The code is [MIT](LICENSE). The code of conduct is in [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).
+The code is [MIT](LICENSE). [`NOTICE`](NOTICE) lists any third-party material and its terms. The code of conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
+
+<br>
+
+<p align="center" dir="rtl">قَالَ رَسُولُ اللَّهِ ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ»<br><sub>رواه مسلم (٧٨٣)</sub></p>
