@@ -46,9 +46,9 @@
     "ci": "bun run format:check && bun run lint && bun run types && bun run test"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.2.0",
-    "@opentui/core": "0.9.13",
-    "effect": "4.2.0"
+    "@effect/platform-bun": "4.2.1",
+    "@opentui/core": "0.9.17",
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
