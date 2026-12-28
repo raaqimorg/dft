@@ -46,15 +46,15 @@
     "ci": "bun run format:check && bun run lint && bun run types && bun run test"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.2.0",
-    "@opentui/core": "0.9.13",
-    "effect": "4.2.0"
+    "@effect/platform-bun": "4.2.2",
+    "@opentui/core": "0.9.19",
+    "effect": "4.2.2"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "@types/bun": "^1.5.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "typescript": "6.0.3"
   },
   "packageManager": "bun@1.4.4",
